@@ -1,0 +1,90 @@
+{
+  "files/client-otacos.png": {
+    "nom": "logo-otacos-client-grossiste-volaille",
+    "alt": "Logo orange O'Tacos, restaurant client du grossiste en volaille halal MCN"
+  },
+  "files/client-cappuccino-brussel.png": {
+    "nom": "logo-cappuccino-brussel-client-volaille-halal",
+    "alt": "Logo blanc Cappuccino Brussel, client professionnel de MCN Volaille"
+  },
+  "files/client-fresheo.png": {
+    "nom": "logo-fresheo-client-volaille-halal",
+    "alt": "Logo blanc et vert Fresheo, client professionnel de MCN Volaille"
+  },
+  "files/client-so-crousty.png": {
+    "nom": "logo-so-crousty-client-poulet-halal",
+    "alt": "Logo blanc So Crousty, enseigne cliente du grossiste en poulet halal MCN"
+  },
+  "files/client-tasty-crousty.png": {
+    "nom": "logo-tasty-crousty-client-poulet-halal",
+    "alt": "Logo rose et bleu Tasty Crousty, restaurant client de MCN Volaille"
+  },
+  "files/client-maison-himi.png": {
+    "nom": "logo-maison-himi-client-viande-halal",
+    "alt": "Logo Maison Himi, viande d'exception halal, cliente de MCN Volaille"
+  },
+  "files/logo-mcn-ivoire.png": {
+    "nom": "logo-mcn-volaille-grossiste-poulet-halal",
+    "alt": "Logo MCN Volaille, grossiste en volaille halal en Belgique"
+  },
+  "files/logo-mcn-coeur.png": {
+    "nom": "logo-mcn-volaille-version-claire",
+    "alt": "Logo MCN Volaille, grossiste volaille halal pour les professionnels"
+  },
+  "files/filet-de-poulet.png": {
+    "nom": "filet-de-poulet-frais-halal",
+    "alt": "Filets de poulet frais halal sans peau, prêts à la découpe pour les professionnels"
+  },
+  "files/haut-de-cuisse-desosse.png": {
+    "nom": "haut-de-cuisse-poulet-desosse-sans-peau-halal",
+    "alt": "Hauts de cuisse de poulet halal désossés sans peau, viande crue et tendre"
+  },
+  "files/haut-de-cuisse-desosse-avec-peau_8c22d2b6-cc43-41b0-b0e4-292c81b08764.jpg": {
+    "nom": "haut-de-cuisse-poulet-desosse-avec-peau-halal",
+    "alt": "Hauts de cuisse de poulet halal désossés avec la peau dorée"
+  },
+  "files/cuisse-de-poulet_31be8ea3-d923-4155-9398-5e46bae46112.png": {
+    "nom": "cuisse-de-poulet-entiere-halal",
+    "alt": "Deux cuisses de poulet halal entières avec peau, pilon et haut de cuisse"
+  },
+  "files/pilon-de-poulet.png": {
+    "nom": "pilon-de-poulet-frais-halal",
+    "alt": "Pilons de poulet frais halal avec peau, empilés sur fond blanc"
+  },
+  "files/aile-de-poulet.png": {
+    "nom": "aile-de-poulet-2-phalanges-halal",
+    "alt": "Ailes de poulet halal 2 phalanges, crues avec la peau"
+  },
+  "files/poulet-entier.png": {
+    "nom": "poulet-entier-frais-halal",
+    "alt": "Poulet entier frais halal d'environ 1,4 kg, prêt à cuire"
+  },
+  "files/lanieres-de-poulet.png": {
+    "nom": "lanieres-de-poulet-halal-emince",
+    "alt": "Lanières de filet de poulet halal, émincées en fines bandes"
+  },
+  "files/filet-de-poulet-en-des.png": {
+    "nom": "filet-de-poulet-en-cubes-halal",
+    "alt": "Filet de poulet halal coupé en cubes réguliers pour brochettes et plats"
+  },
+  "files/gesier-de-poulet.png": {
+    "nom": "gesier-de-poulet-frais-halal",
+    "alt": "Gésiers de poulet frais halal nettoyés, en tas sur fond blanc"
+  },
+  "files/coeur-de-poulet.png": {
+    "nom": "coeur-de-poulet-frais-halal",
+    "alt": "Cœurs de poulet frais halal, abats rouges présentés en tas"
+  },
+  "files/foie-de-poulet.png": {
+    "nom": "foie-de-poulet-frais-halal",
+    "alt": "Foies de poulet frais halal, abats d'un rouge sombre et brillant"
+  },
+  "files/poulet-entier-rustique.jpg": {
+    "nom": "poulet-entier-halal-atelier-decoupe",
+    "alt": "Poulet entier halal cru sur planche en bois avec thym, romarin et ail"
+  },
+  "files/camionnettes-mcn.jpg": {
+    "nom": "camionnettes-refrigerees-livraison-volaille-halal",
+    "alt": "Camionnettes réfrigérées MCN Volaille garées devant l'entrepôt, prêtes pour la livraison"
+  }
+}
