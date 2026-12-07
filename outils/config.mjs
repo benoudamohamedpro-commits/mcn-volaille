@@ -2,7 +2,9 @@
 export default {
   HOST: 'rjs1zp-00.myshopify.com',
   SITE: 'https://benoudamohamedpro-commits.github.io',
-  EMAIL: 'info@sprlmcn.be',
+  // Seul moyen de contact affiché à la place des formulaires
+  TEL: '+32488395122',
+  TEL_AFFICHE: '+32 (0)488 39 51 22',
   NOM: 'MCN Volaille',
 
   // Corrections des balises Hn (skill refonte-site-identique) : [sélecteur, nouvelle balise].

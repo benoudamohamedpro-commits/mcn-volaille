@@ -11,7 +11,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import CONFIG from './config.mjs';
 
-const { HOST, SITE, EMAIL, NOM } = CONFIG;
+const { HOST, SITE, NOM } = CONFIG;
 const SRC = `https://${HOST}`;
 const DOMAIN = new URL(SITE).host;
 const ROOT = path.join(import.meta.dirname, '..');
@@ -51,7 +51,14 @@ async function get(url, { accept = '*/*', isPage = false } = {}) {
       if (wait > 0) await sleep(wait);
       lastPage = Date.now();
     }
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: accept, 'Accept-Language': 'fr-BE,fr;q=0.9' } });
+    let res;
+    try {
+      res = await fetch(url, { headers: { 'User-Agent': UA, Accept: accept, 'Accept-Language': 'fr-BE,fr;q=0.9' } });
+    } catch (e) {
+      console.log(`  connexion impossible (${e.cause?.code || e.message}), nouvel essai dans 10 s : ${url.replace(SRC, '')}`);
+      await sleep(10000);
+      continue;
+    }
     if (res.status === 429 || res.status === 430) {
       const after = Number(res.headers.get('retry-after')) || 30;
       console.log(`  limite Shopify atteinte, pause ${after + 3} s (${url.replace(SRC, '')})`);
@@ -60,7 +67,8 @@ async function get(url, { accept = '*/*', isPage = false } = {}) {
     }
     const out = { status: res.status, ok: res.ok, type: res.headers.get('content-type') || '' };
     const body = Buffer.from(await res.arrayBuffer());
-    if (res.ok) {
+    // La page 404 est gardée aussi (sinon elle serait redemandée à chaque copie)
+    if (res.ok || res.status === 404) {
       await fs.mkdir(CACHE, { recursive: true });
       await fs.writeFile(file + '.bin', body);
       await fs.writeFile(file + '.json', JSON.stringify(out));
@@ -204,25 +212,18 @@ const SCRIPT_TEXT_BLOCK = [
   'var o=[];function n(){o.push(Array.prototype.slice.apply(arguments))',
 ];
 
-const CONTACT_SCRIPT = `
-<script>
-  // Formulaire de contact : le site est statique, le message s'ouvre dans la messagerie du visiteur.
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || !form.matches('form[data-contact-mailto]')) return;
-    event.preventDefault();
-    var lines = ['Bonjour,', ''];
-    Array.prototype.forEach.call(form.elements, function (field) {
-      var m = /^contact\\[(.+)\\]$/.exec(field.name || '');
-      if (!m || !field.value.trim()) return;
-      var label = m[1] === 'body' ? '' : m[1].charAt(0).toUpperCase() + m[1].slice(1).replace(/_/g, ' ') + ' : ';
-      lines.push(label + field.value.trim());
-    });
-    window.location.href =
-      'mailto:${EMAIL}?subject=' + encodeURIComponent('Demande de contact – site ${NOM}') +
-      '&body=' + encodeURIComponent(lines.join('\\n'));
-  });
-</script>`;
+// Les formulaires de contact sont remplacés par le numéro de téléphone (demande du 2026-12-07)
+const PHONE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+const PHONE_CSS = `<style>
+  .mcn-tel-wrap { display: flex; justify-content: center; margin: 1.75rem 0 .5rem; }
+  .mcn-tel { display: inline-flex; align-items: center; gap: .7rem; padding: 1rem 2.2rem; border-radius: 9999px; font-weight: 700; font-size: clamp(1.1rem, 3.2vw, 1.45rem); text-decoration: none; background: #141414; color: #fff !important; box-shadow: 0 14px 34px rgba(0,0,0,.3); transition: filter .15s ease, transform .15s ease; }
+  .mcn-tel:hover { filter: brightness(1.2); }
+  .mcn-tel:active { transform: scale(.97); }
+  .mcn-tel svg { width: 1.15em; height: 1.15em; flex: none; }
+  .mcn-tel--or { background: var(--mcn-gold-grad, #D4AF37); color: #141414 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(212,175,55,.22); }
+</style>`;
+const phoneBlock = (gold) =>
+  `<p class="mcn-tel-wrap"><a class="mcn-tel${gold ? ' mcn-tel--or' : ''}" href="tel:${CONFIG.TEL}">${PHONE_SVG}${CONFIG.TEL_AFFICHE}</a></p>`;
 
 // Nom de la boutique Shopify (« Ma boutique ») remplacé par le vrai nom dans les titres et métadonnées.
 const renameShop = (text) =>
@@ -276,12 +277,42 @@ function cleanPage(html) {
   $('a[href="/account"], a[href="/search"], a[href="/account/login"]').closest('li').remove();
   $('form[action="/contact#contact_form"] input[name="contact[tags]"][value*="newsletter"]').closest('form').closest('div, section').remove();
 
-  // Formulaires de contact : envoi vers l'adresse mail pro
+  // Formulaires de contact : remplacés par le numéro de téléphone (fond doré de l'accueil : bouton noir)
   const forms = $('form').filter((_, el) => /contact/.test($(el).attr('action') || '') || $(el).attr('id') === 'contact_form');
-  if (forms.length) {
-    forms.attr('action', '#').attr('method', 'get').attr('data-contact-mailto', '');
-    forms.find('input[name="form_type"], input[name="utf8"]').remove();
-    $('body').append(CONTACT_SCRIPT);
+  forms.each((_, el) => void $(el).replaceWith(phoneBlock(!$(el).closest('.mcn-ct').length)));
+  if (forms.length) $('head').append(PHONE_CSS);
+
+  // Restes de Shopify : boutons de paiement, styles et scripts du paiement accéléré, marqueurs
+  $('.shopify-payment-button, [id^="shopify-accelerated-checkout"], [id^="shopify-buyer-consent"]').remove();
+  $('style').filter((_, el) => /#shopify-buyer-consent|shopify-payment-button__|shopify-subscription-policy/.test($(el).html() || '') && !/mcn-/.test($(el).html() || '')).remove();
+  $('script').filter((_, el) => /o\.Shopify=o\.Shopify|Shopify\.webmcp|shopifycloud/.test($(el).html() || '')).remove();
+  $('[data-shopify]').removeAttr('data-shopify');
+  // Le thème lit quelques réglages d'un objet global (mode éditeur...) : on le garde, vide
+  $('head').prepend('<script>window.Shopify = window.Shopify || { designMode: false, loadFeatures: function () {} };</script>');
+  $('#in-context-paypal-metadata, #shop-js-analytics, [data-shop-id]').remove();
+
+  // Politique de confidentialité : texte généré par Shopify, on retire ce qui parle de Shopify
+  const policy = $('.shopify-policy__body');
+  if (policy.length) {
+    policy.find('h2').filter((_, el) => /Relation avec Shopify/.test($(el).text())).each((_, el) => {
+      let next = $(el).next();
+      while (next.length && next[0].tagName !== 'h2') {
+        const after = next.next();
+        next.remove();
+        next = after;
+      }
+      $(el).remove();
+    });
+    policy.find('p, li').each((_, el) => {
+      let html = $(el).html();
+      html = html
+        .replace(/Ma boutique s’appuie sur Shopify, qui nous permet de vous fournir les Services\.\s*/g, '')
+        .replace(/À Shopify, à des fournisseurs/g, 'À des fournisseurs')
+        .replace(/Par exemple, nous utilisons Shopify pour proposer[^.]*\.\s*/g, '')
+        .replace(/Pour en savoir plus sur la manière dont Shopify[\s\S]*?privacy\.shopify\.com\/en(<\/a>)?\.?\s*/g, '')
+        .replace(/Ma boutique/g, NOM);
+      $(el).html(html);
+    });
   }
 
   return $;
@@ -418,7 +449,6 @@ async function writeSitemapPage() {
     const attr = el.tagName === 'link' ? 'href' : 'content';
     $(el).attr(attr, `${SITE}/pages/plan-du-site`);
   });
-  $('body script').filter((_, el) => ($(el).html() || '').includes('data-contact-mailto')).remove();
   await writeFile('pages/plan-du-site.html', $.html());
 }
 
@@ -593,6 +623,27 @@ async function writeExtras(pages) {
   await writeFile('.nojekyll', '');
 }
 
+// Plus aucune mention de Shopify dans le site (demande du 2026-12-07) : le mot est remplacé partout,
+// de la même façon dans le HTML, le CSS et le JS (noms de classes, dossiers), pour que tout marche pareil.
+async function stripShopifyNames() {
+  const swap = (m) => (m === m.toUpperCase() ? 'VITRINE' : m[0] === 'S' ? 'Vitrine' : 'vitrine');
+  for (const file of await walk(OUT)) {
+    if (!/\.(html|css|js|json|xml|txt|svg)$/.test(file)) continue;
+    const text = await fs.readFile(file, 'utf8');
+    const out = text.replaceAll('/cdn/shop/', '/cdn/theme/').replace(/shopify/gi, swap);
+    if (out !== text) await fs.writeFile(file, out);
+  }
+  // Dossiers : cdn/shop -> cdn/theme, cdn/shopify -> cdn/vitrine
+  for (const [from, to] of [['shopify', 'vitrine'], ['shop', 'theme']]) {
+    const src = path.join(OUT, 'cdn', from);
+    try {
+      await fs.rename(src, path.join(OUT, 'cdn', to));
+    } catch (e) {
+      if (e.code !== 'ENOENT') throw e;
+    }
+  }
+}
+
 // Liste des images (pour images.json) : clé, nom, taille d'origine, pages, ancien texte alternatif
 async function writeReport() {
   const list = [...images].map(([key, info]) => ({
@@ -617,6 +668,7 @@ await writeSitemapPage();
 await makeImages();
 await resolveTokens();
 await writeExtras(pages);
+await stripShopifyNames();
 await writeReport();
 console.log(`\n${pages.length} pages, ${assets.size} fichiers, ${made.size} images (${[...made.values()].reduce((n, m) => n + m.widths.length, 0)} WebP).`);
 if (failed.length) console.log('Échecs :\n' + failed.join('\n'));

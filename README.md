@@ -26,9 +26,10 @@ Le mettre dans `SITE` (`outils/config.mjs`), relancer `node copier-site.mjs` (cr
 ## Différences avec la boutique Shopify
 
 - Pas de panier, de compte client ni de recherche (le site est statique).
-- Les formulaires de contact ouvrent la messagerie du visiteur avec un mail prérempli vers info@sprlmcn.be.
+- Formulaires de contact retirés : seul le numéro de téléphone (+32 (0)488 39 51 22) est affiché à leur place.
 - « Ma boutique » (nom de la boutique Shopify) remplacé par « MCN Volaille » dans les titres et métadonnées.
 - Pied de page : « Commerce électronique propulsé par Shopify » remplacé par le lien « Plan du site ».
+- Aucune mention de Shopify dans le site : boutons de paiement, scripts et marqueurs retirés ; le mot est remplacé par « vitrine » dans le code (classes, dossiers `cdn/vitrine`, `cdn/theme`) ; politique de confidentialité sans les passages sur Shopify.
 - Page « Plan du site » (`/pages/plan-du-site`) et `sitemap.xml` ajoutés.
 - Balises Hn corrigées (texte et aspect inchangés) : H1 de l'accueil = titre de la bannière (« Grossiste Volaille – Pour les professionnels ») au lieu de « Ma boutique » ; titres des produits dans les grilles en H2 ; libellés d'interface (filtres, retrait en boutique) en paragraphe.
 - Page 404 : « Page not found » traduit en « Page introuvable ».

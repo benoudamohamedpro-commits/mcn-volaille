@@ -76,3 +76,13 @@ for (const f of html) {
   for (let i = 1; i < levels.length; i++) if (levels[i] > levels[i - 1] + 1) (problems++, console.log(`${rel} : saut H${levels[i - 1]} → H${levels[i]}`));
 }
 console.log(`\nImages et titres : ${problems ? problems + ' problème(s)' : 'OK'}`);
+
+// Aucune mention de Shopify (texte, code, noms de fichiers)
+let shop = 0;
+for (const f of files) {
+  if (/shopify/i.test(path.relative(ROOT, f))) (shop++, console.log(`Nom de fichier avec Shopify : ${path.relative(ROOT, f)}`));
+  if (!/\.(html|css|js|json|xml|txt|svg)$/.test(f)) continue;
+  const n = ((await fs.readFile(f, 'utf8')).match(/shopify|shop pay|myshopify/gi) || []).length;
+  if (n) (shop++, console.log(`${path.relative(ROOT, f)} : ${n} mention(s) de Shopify`));
+}
+console.log(`Mentions de Shopify : ${shop ? shop + ' fichier(s)' : 'aucune'}`);
