@@ -1,6 +1,6 @@
 # MCN Volaille
 
-Site vitrine de MCN Volaille – grossiste en volaille 100 % halal pour les professionnels (Belgique et Luxembourg), publié avec GitHub Pages.
+Site vitrine de MCN Volaille – grossiste en volaille 100 % halal pour les professionnels (Belgique et Luxembourg), publié sur https://mcn-volaille.be (GitHub Pages).
 
 - `docs/` : le site en ligne (copie statique de la boutique Shopify rjs1zp-00.myshopify.com).
 - `docs/images/` : toutes les images en WebP, nom SEO, plusieurs tailles (jusqu'à la taille d'origine, jamais agrandies).
@@ -21,7 +21,7 @@ Puis envoyer les changements sur GitHub (`git add -A`, `git commit`, `git push`)
 
 ## Nom de domaine
 
-Le mettre dans `SITE` (`outils/config.mjs`), relancer `node copier-site.mjs` (crée `docs/CNAME`), envoyer sur GitHub, puis le régler dans Settings → Pages.
+mcn-volaille.be (OVH). Zone DNS : 4 entrées A vers GitHub (185.199.108.153, .109, .110, .111) et www en CNAME vers benoudamohamedpro-commits.github.io. Les MX (mails OVH) sont gardés.
 
 ## Différences avec la boutique Shopify
 
