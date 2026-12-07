@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://benoudamohamedpro-commits.github.io/sitemap.xml
+Sitemap: https://mcn-volaille.be/sitemap.xml
