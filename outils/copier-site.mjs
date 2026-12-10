@@ -621,6 +621,8 @@ async function writeExtras(pages) {
   await writeFile('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   if (!DOMAIN.endsWith('github.io')) await writeFile('CNAME', DOMAIN + '\n');
   await writeFile('.nojekyll', '');
+  // Validation Google Search Console (2026-12-10) : ne pas enlever, sinon le site n'est plus validé.
+  await writeFile('googlea3de6977d44866e9.html', 'google-site-verification: googlea3de6977d44866e9.html');
 }
 
 // Plus aucune mention de Shopify dans le site (demande du 2026-12-07) : le mot est remplacé partout,
