@@ -105,6 +105,23 @@ for (const file of await walk(OUT)) {
   // sur ordinateur (le tri reste) ; sur téléphone, plus de bouton « Filtrer » (il n'ouvrait plus que le tri).
   $('.facets__filters-wrapper, .facets-toggle__wrapper, #filters-drawer').remove();
 
+  // Fiches produit (2026-12-10) : sur ordinateur, le bouton « Nous contacter » va à droite, sous la description,
+  // au lieu d'être centré sous la photo. Sur téléphone, rien ne change.
+  if (p.startsWith('/products/') && !$('.mcn-pdp-contact--ordi').length) {
+    const desc = $('main .product-information .product-details rte-formatter').first();
+    const contact = $('.mcn-pdp-contact').first();
+    if (desc.length && contact.length) {
+      desc.after(contact.clone().addClass('mcn-pdp-contact--ordi'));
+      $('head').append(`<style id="mcn-pdp-ordi">
+  .mcn-pdp-contact--ordi { display: none; }
+  @media screen and (min-width: 750px) {
+    .mcn-pdp-contact.mcn-pdp-contact--ordi { display: flex; justify-content: flex-start; padding: 0; margin-top: 1.5rem; }
+    .vitrine-section:has(> .mcn-pdp-contact) { display: none; }
+  }
+</style>`);
+    }
+  }
+
   // Plan du site : pas de lien vers les pages en noindex, et même nom que le H1 de la page
   if (p === '/pages/plan-du-site') {
     $('a.sitemap-link').each((_, a) => {
