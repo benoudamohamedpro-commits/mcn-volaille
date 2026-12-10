@@ -669,6 +669,7 @@ await makeImages();
 await resolveTokens();
 await writeExtras(pages);
 await stripShopifyNames();
+await import('./seo.mjs'); // balises SEO de chaque page (seo.json)
 await writeReport();
 console.log(`\n${pages.length} pages, ${assets.size} fichiers, ${made.size} images (${[...made.values()].reduce((n, m) => n + m.widths.length, 0)} WebP).`);
 if (failed.length) console.log('Échecs :\n' + failed.join('\n'));

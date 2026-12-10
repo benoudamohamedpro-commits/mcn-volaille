@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mcn-volaille.be/</loc></url>
-  <url><loc>https://mcn-volaille.be/collections/all</loc></url>
-  <url><loc>https://mcn-volaille.be/collections</loc></url>
   <url><loc>https://mcn-volaille.be/pages/contact</loc></url>
   <url><loc>https://mcn-volaille.be/collections/volaille-fraiche</loc></url>
   <url><loc>https://mcn-volaille.be/products/filet-de-poulet</loc></url>
@@ -17,6 +15,5 @@
   <url><loc>https://mcn-volaille.be/products/gesier-de-poulet</loc></url>
   <url><loc>https://mcn-volaille.be/products/coeur-de-poulet</loc></url>
   <url><loc>https://mcn-volaille.be/products/foie-de-poulet</loc></url>
-  <url><loc>https://mcn-volaille.be/collections/frontpage</loc></url>
   <url><loc>https://mcn-volaille.be/pages/plan-du-site</loc></url>
 </urlset>

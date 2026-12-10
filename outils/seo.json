@@ -1,0 +1,94 @@
+{
+  "/": {
+    "title": "Grossiste poulet halal à Bruxelles | Devis gratuit",
+    "description": "Grossiste en poulet 100 % halal pour les pros : découpe dans notre atelier à Bruxelles, livraison chaque jour en Belgique et au Luxembourg. Devis gratuit."
+  },
+  "/collections/volaille-fraiche": {
+    "title": "Volaille halal fraîche en gros | Livrée chaque jour",
+    "h1": "Volaille fraîche halal",
+    "description": "Filets, cuisses, pilons, ailes, poulet entier et abats : toute notre volaille 100 % halal, découpée dans notre atelier et livrée aux pros en Belgique."
+  },
+  "/products/filet-de-poulet": {
+    "title": "Filet de poulet halal en gros | Caisse de 10 kg",
+    "description": "Filets de poulet 100 % halal, frais, tendres et maigres. Caisse de 10 kg découpée dans notre atelier, livrée aux pros en Belgique et au Luxembourg."
+  },
+  "/products/haut-de-cuisse-de-poulet-desosse": {
+    "title": "Haut de cuisse de poulet désossé halal | Caisse 10 kg",
+    "description": "Hauts de cuisse de poulet désossés sans peau, 100 % halal, tendres et savoureux. Caisse de 10 kg livrée aux pros en Belgique et au Luxembourg."
+  },
+  "/products/haut-de-cuisse-desosse-avec-peau": {
+    "title": "Haut de cuisse désossé avec peau halal | Caisse 10 kg",
+    "description": "Haut de cuisse de poulet désossé avec sa peau, 100 % halal, juteux, idéal grill et plancha. Caisse de 10 kg livrée aux pros en Belgique."
+  },
+  "/products/cuisse-de-poulet": {
+    "title": "Cuisse de poulet halal en gros | Caisse de 10 kg",
+    "description": "Cuisses de poulet entières avec la peau, 100 % halal et fraîches. Caisse de 10 kg livrée chaque jour aux pros en Belgique et au Luxembourg."
+  },
+  "/products/pilon-de-poulet": {
+    "title": "Pilon de poulet halal en gros | Caisse de 10 kg",
+    "description": "Pilons de poulet frais avec la peau, 100 % halal, tendres et juteux. Caisse de 10 kg livrée chaque jour aux pros en Belgique et au Luxembourg."
+  },
+  "/products/aile-de-poulet": {
+    "title": "Ailes de poulet halal en gros | Caisse de 10 kg",
+    "description": "Ailes de poulet 2 phalanges, 100 % halal, fraîches et charnues. Caisse de 10 kg livrée chaque jour aux pros en Belgique et au Luxembourg."
+  },
+  "/products/poulet-entier": {
+    "title": "Poulet entier halal en gros | Caisse de 10 kg",
+    "description": "Poulets entiers 100 % halal, frais et prêts à cuire, environ 1,4 kg pièce. Caisse de 10 kg livrée aux pros en Belgique et au Luxembourg."
+  },
+  "/products/lanieres-de-poulet": {
+    "title": "Émincé de poulet halal en lanières | Caisse de 10 kg",
+    "description": "Filet de poulet 100 % halal découpé en fines lanières dans notre atelier, prêt à cuire : wok, fajitas, wraps. Caisse de 10 kg livrée aux pros."
+  },
+  "/products/filet-de-poulet-en-des": {
+    "title": "Dés de poulet halal en gros | Filet en cubes, 10 kg",
+    "description": "Filet de poulet 100 % halal découpé en dés réguliers dans notre atelier : brochettes, curry, wok. Caisse de 10 kg livrée aux pros en Belgique."
+  },
+  "/products/gesier-de-poulet": {
+    "title": "Gésier de poulet halal en gros | Caisse de 5 kg",
+    "description": "Gésiers de poulet 100 % halal, frais et nettoyés, idéaux confits ou poêlés. Caisse de 5 kg livrée chaque jour aux pros en Belgique et au Luxembourg."
+  },
+  "/products/coeur-de-poulet": {
+    "title": "Cœur de poulet halal en gros | Caisse de 5 kg",
+    "description": "Cœurs de poulet 100 % halal, frais et riches en saveur, parfaits en brochettes. Caisse de 5 kg livrée chaque jour aux pros en Belgique."
+  },
+  "/products/foie-de-poulet": {
+    "title": "Foie de poulet halal en gros | Caisse de 5 kg",
+    "description": "Foies de poulet 100 % halal, frais et fondants, pour poêlées et terrines. Caisse de 5 kg livrée chaque jour aux pros en Belgique et au Luxembourg."
+  },
+  "/pages/contact": {
+    "title": "Contact et devis gratuit | Grossiste volaille halal",
+    "h1": "Contactez MCN Volaille",
+    "description": "Appelez MCN Volaille au +32 488 39 51 22 pour un devis gratuit. Entrepôt : rue Nestor Martin 301, 1082 Berchem-Sainte-Agathe (Bruxelles)."
+  },
+  "/pages/plan-du-site": {
+    "title": "Plan du site | MCN Volaille",
+    "description": "Plan du site MCN Volaille : tous nos produits de volaille halal et nos collections."
+  },
+  "/policies/privacy-policy": {
+    "title": "Politique de confidentialité | MCN Volaille",
+    "description": "Comment MCN Volaille collecte, utilise et protège vos données personnelles."
+  },
+  "/collections/all": {
+    "title": "Tous nos produits de volaille halal | MCN Volaille",
+    "h1": "Tous nos produits",
+    "description": "Tous nos produits de volaille 100 % halal pour les professionnels : filets, cuisses, pilons, ailes, poulet entier et abats.",
+    "noindex": true
+  },
+  "/collections": {
+    "title": "Nos collections | MCN Volaille",
+    "h1": "Nos collections",
+    "description": "Les collections de volaille 100 % halal de MCN Volaille, grossiste pour les professionnels.",
+    "noindex": true
+  },
+  "/collections/frontpage": {
+    "title": "Sélection de produits | MCN Volaille",
+    "h1": "Sélection de produits",
+    "description": "Une sélection de notre volaille 100 % halal pour les professionnels.",
+    "noindex": true
+  },
+  "/404": {
+    "title": "Page introuvable | MCN Volaille",
+    "noindex": true
+  }
+}
