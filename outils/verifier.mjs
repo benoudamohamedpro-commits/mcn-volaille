@@ -26,7 +26,7 @@ async function exists(rel) {
 }
 
 const files = await walk(ROOT);
-const html = files.filter((f) => f.endsWith('.html'));
+const html = files.filter((f) => f.endsWith('.html') && !/[\\/]google[0-9a-f]+\.html$/.test(f)); // sauf le fichier de validation Search Console
 let size = 0;
 for (const f of files) size += (await fs.stat(f)).size;
 console.log(`${files.length} fichiers, ${(size / 1048576).toFixed(1)} Mo, ${html.length} pages`);
@@ -63,7 +63,8 @@ for (const f of html) {
   const text = await fs.readFile(f, 'utf8');
   const $ = load(text);
   const rel = path.relative(ROOT, f);
-  const raster = [...text.matchAll(/[\w\/.-]+\.(?:jpe?g|png|gif|avif)(?=[?"'\s)])/gi)].map((m) => m[0]).filter((u) => !/^https?:\/\/(?!.*myshopify)/.test(u));
+  const raster = [...text.matchAll(/[\w\/.-]+\.(?:jpe?g|png|gif|avif)(?=[?"'\s)])/gi)].map((m) => m[0]).filter((u) => !/^https?:\/\/(?!.*myshopify)/.test(u))
+    .filter((u) => !/^\/(?:icone-192|apple-touch-icon)\.png$/.test(u)); // icône du site : PNG voulu (Google, Apple)
   if (raster.length) (problems++, console.log(`${rel} : images non WebP ${[...new Set(raster)].slice(0, 5).join(', ')}`));
   if (text.includes('__WEBP')) (problems++, console.log(`${rel} : repère d'image non remplacé`));
   $('img').each((_, el) => {

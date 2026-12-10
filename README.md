@@ -8,6 +8,7 @@ Site vitrine de MCN Volaille – grossiste en volaille 100 % halal pour les prof
 - `outils/` : scripts pour refaire la copie. Noms SEO et textes alternatifs des images : `outils/images.json`.
 - Balises SEO de chaque page (title, meta description, Open Graph, H1, noindex) : `outils/seo.json`, appliquées par `outils/seo.mjs` (lancé à la fin de `copier-site.mjs`, ou seul avec `node seo.mjs`). Pages en noindex (doublons) : `/collections`, `/collections/all`, `/collections/frontpage`, 404. Données structurées : fiche entreprise (adresse, téléphone) sur l'accueil ; blocs Produit retirés (prix 0,00 € et « épuisé »). `seo.mjs` retire aussi les filtres « Disponibilité » et « Prix » des collections (site vitrine) et place, sur ordinateur, le bouton « Nous contacter » des fiches sous la description.
 - Carte « Où nous trouver » de l'accueil : `outils/carte.mjs` (comme BVM Rénovation, sans le contour rouge). Plan OpenStreetMap, Belgique + Luxembourg entourés en or (`outils/zone-livraison.json`, Natural Earth, copié dans `docs/assets/`), point sur l'entrepôt.
+- Icône du site (favicon, pour Google et les navigateurs) : `outils/icone.mjs`, lancé à la fin de `copier-site.mjs`. Fichiers dans `outils/icone/` (faits à partir du logo, fond blanc, tailles multiples de 48 comme Google le demande). Le fichier `googlea3de6977d44866e9.html` valide le site dans la Search Console : ne pas l'enlever.
 
 ## Mettre le site à jour après un changement sur Shopify
 

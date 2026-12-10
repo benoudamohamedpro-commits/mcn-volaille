@@ -673,6 +673,7 @@ await writeExtras(pages);
 await stripShopifyNames();
 await import('./seo.mjs'); // balises SEO de chaque page (seo.json)
 await import('./carte.mjs'); // carte « Où nous trouver » (zone de livraison)
+await import('./icone.mjs'); // icône du site (favicon) pour Google
 await writeReport();
 console.log(`\n${pages.length} pages, ${assets.size} fichiers, ${made.size} images (${[...made.values()].reduce((n, m) => n + m.widths.length, 0)} WebP).`);
 if (failed.length) console.log('Échecs :\n' + failed.join('\n'));
