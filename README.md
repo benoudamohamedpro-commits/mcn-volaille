@@ -6,7 +6,8 @@ Site vitrine de MCN Volaille – grossiste en volaille 100 % halal pour les prof
 - `docs/images/` : toutes les images en WebP, nom SEO, plusieurs tailles (jusqu'à la taille d'origine, jamais agrandies).
 - `images-originales/` : les images d'origine en pleine résolution.
 - `outils/` : scripts pour refaire la copie. Noms SEO et textes alternatifs des images : `outils/images.json`.
-- Balises SEO de chaque page (title, meta description, Open Graph, H1, noindex) : `outils/seo.json`, appliquées par `outils/seo.mjs` (lancé à la fin de `copier-site.mjs`, ou seul avec `node seo.mjs`). Pages en noindex (doublons) : `/collections`, `/collections/all`, `/collections/frontpage`, 404. Données structurées : fiche entreprise (adresse, téléphone) sur l'accueil ; blocs Produit retirés (prix 0,00 € et « épuisé »).
+- Balises SEO de chaque page (title, meta description, Open Graph, H1, noindex) : `outils/seo.json`, appliquées par `outils/seo.mjs` (lancé à la fin de `copier-site.mjs`, ou seul avec `node seo.mjs`). Pages en noindex (doublons) : `/collections`, `/collections/all`, `/collections/frontpage`, 404. Données structurées : fiche entreprise (adresse, téléphone) sur l'accueil ; blocs Produit retirés (prix 0,00 € et « épuisé »). `seo.mjs` retire aussi les filtres « Disponibilité » et « Prix » des collections (site vitrine) et place, sur ordinateur, le bouton « Nous contacter » des fiches sous la description.
+- Carte « Où nous trouver » de l'accueil : `outils/carte.mjs` (comme BVM Rénovation, sans le contour rouge). Plan OpenStreetMap, Belgique + Luxembourg entourés en or (`outils/zone-livraison.json`, Natural Earth, copié dans `docs/assets/`), point sur l'entrepôt.
 
 ## Mettre le site à jour après un changement sur Shopify
 

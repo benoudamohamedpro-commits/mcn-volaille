@@ -1065,6 +1065,12 @@
   .mcn-tel:active { transform: scale(.97); }
   .mcn-tel svg { width: 1.15em; height: 1.15em; flex: none; }
   .mcn-tel--or { background: var(--mcn-gold-grad, #D4AF37); color: #141414 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(212,175,55,.22); }
+</style><style id="mcn-zone-style">
+  .mcn-loc__zone { position: absolute; inset: 0; background: #e8e6dc; }
+  .mcn-loc__zone.leaflet-container { font: inherit; z-index: 0; }
+  .mcn-loc__zone .leaflet-control-attribution { font-size: .65rem; background: rgba(255,255,255,.75); }
+  .mcn-loc__zone .mcn-zone-label { background: #141414; color: #fff; border: 0; border-radius: 9999px; padding: .3rem .8rem; font-weight: 600; font-size: .8rem; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .mcn-loc__zone .mcn-zone-label::before { border-top-color: #141414; }
 </style></head>
 
   <body class="page-width-narrow card-hover-effect-none">
@@ -2157,9 +2163,7 @@ none;
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"></path></svg>
             <span>Notre entrepôt</span>
           </p><a class="mcn-loc__btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+Nestor+Martin+301%2C+1082+Berchem-Sainte-Agathe%2C+Belgique" target="_blank" rel="noopener">Itinéraire →</a></div>
-      <div class="mcn-loc__map">
-        <iframe src="https://www.google.com/maps?q=Rue+Nestor+Martin+301%2C+1082+Berchem-Sainte-Agathe%2C+Belgique&amp;z=15&amp;output=embed" title="MCN SRL – Rue Nestor Martin 301" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen=""></iframe>
-      </div>
+      <div class="mcn-loc__map"><div class="mcn-loc__zone" id="mcn-zone-map" role="img" aria-label="Carte de la Belgique et du Luxembourg, zone de livraison de MCN Volaille, avec notre entrepôt à Berchem-Sainte-Agathe (Bruxelles)" data-geo="/assets/zone-livraison.json" data-lat="50.87287" data-lng="4.29564"></div></div>
     </div>
   </div>
 </section>
@@ -2420,4 +2424,30 @@ none;
   
 
 
-</body></html>
+<script id="mcn-zone-script">
+(function(){
+  var el=document.getElementById("mcn-zone-map");if(!el)return;
+  var GOLD="#D4AF37",INK="#141414";
+  function go(){
+    if(el.dataset.done)return;el.dataset.done=1;
+    var css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";css.crossOrigin="";document.head.appendChild(css);
+    var s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.crossOrigin="";
+    s.onload=function(){
+      var map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,attributionControl:false,zoomSnap:0.25});
+      L.control.attribution({prefix:false}).addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>').addTo(map);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18}).addTo(map);
+      fetch(el.dataset.geo).then(function(r){return r.json();}).then(function(g){
+        var world=[[90,-180],[90,180],[-90,180],[-90,-180]];
+        var holes=[];(g.geometry.type==="MultiPolygon"?g.geometry.coordinates:[g.geometry.coordinates]).forEach(function(p){holes.push(p[0].map(function(c){return [c[1],c[0]];}));});
+        L.polygon([world].concat(holes),{stroke:false,fillColor:INK,fillOpacity:.22,interactive:false}).addTo(map);
+        var zone=L.geoJSON(g,{style:{color:GOLD,weight:4,opacity:1,fillColor:GOLD,fillOpacity:.07},interactive:false}).addTo(map);
+        map.fitBounds(zone.getBounds(),{padding:[16,16]});
+        L.circleMarker([+el.dataset.lat,+el.dataset.lng],{radius:8,color:GOLD,weight:3,fillColor:INK,fillOpacity:1})
+          .bindTooltip("MCN Volaille · entrepôt",{permanent:true,direction:"top",offset:[0,-10],className:"mcn-zone-label"}).addTo(map);
+      });
+    };
+    document.head.appendChild(s);
+  }
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"300px"});io.observe(el);}else go();
+})();
+</script></body></html>
