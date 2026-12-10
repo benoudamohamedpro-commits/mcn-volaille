@@ -101,6 +101,10 @@ for (const file of await walk(OUT)) {
   });
   $('meta[property^="og:price:"]').remove();
 
+  // Site vitrine, sans commande (2026-12-10) : pas de filtres « Disponibilité » et « Prix » sur les collections
+  // sur ordinateur (le tri reste) ; sur téléphone, plus de bouton « Filtrer » (il n'ouvrait plus que le tri).
+  $('.facets__filters-wrapper, .facets-toggle__wrapper, #filters-drawer').remove();
+
   // Plan du site : pas de lien vers les pages en noindex, et même nom que le H1 de la page
   if (p === '/pages/plan-du-site') {
     $('a.sitemap-link').each((_, a) => {
